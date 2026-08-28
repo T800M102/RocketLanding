@@ -6,17 +6,18 @@ class RocketGame:
     def __init__(self, root):
         self.root = root
         self.root.title('Посади ракету')
+        self.root.resizable(False, False)
 
         # Добавляем холст
         self.canvas = Canvas(root,
                              width=WIDTH,
-                             heigth=HEIGTH,
+                             height=HEIGTH,
                              bg='#1a1a2e')
         self.canvas.pack()
 
         # Добавим землю
         self.canvas.create_rectangle(
-            0, HEIGHT - 20,
+            0, HEIGTH - 20,
             WIDTH, HEIGTH,
             fill='#16a085'
         )
@@ -26,3 +27,9 @@ class RocketGame:
             WIDTH // 2 + 10, 90,
             fill='#e74c3c'
         )
+
+        # Добавим физику
+        self.t = 50 # Текущая координата верхней точки ракеты
+        self.velocity = 0.0 # Скорость падения (изначально стоим)
+
+        # Игровой цикл

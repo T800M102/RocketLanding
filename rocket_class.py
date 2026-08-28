@@ -33,3 +33,13 @@ class RocketGame:
         self.velocity = 0.0 # Скорость падения (изначально стоим)
 
         # Игровой цикл
+        self.update_game()
+
+    # Главный цикл игры
+    def update_game(self):
+        self.velocity += GRAVITY # Увеличиваем скорость падения
+        self.y += self.velocity # Изменяем координату Y для ракеты
+        self.canvas.move(self.rocket, 0, self.velocity)
+
+        # Вызывываем update_game каждые 20 миллисекунд
+        self.root.after(20, self.update_game)
